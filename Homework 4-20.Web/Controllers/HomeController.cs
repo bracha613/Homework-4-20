@@ -58,6 +58,7 @@ namespace Homework_4_20.Web.Controllers
             });
         }
 
+        [HttpPost]
         public IActionResult DeleteAd(int adId)
         {
             var adRepo = new SimpleAdRepository(_connectionString);
