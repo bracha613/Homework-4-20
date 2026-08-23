@@ -47,6 +47,7 @@ namespace Homework_4_20.Web.Controllers
             return Redirect("/");
         }
 
+        [Authorize]
         public IActionResult MyAccount()
         {
             var adRepo = new SimpleAdRepository(_connectionString);
@@ -58,6 +59,7 @@ namespace Homework_4_20.Web.Controllers
             });
         }
 
+        [Authorize]
         [HttpPost]
         public IActionResult DeleteAd(int adId)
         {
