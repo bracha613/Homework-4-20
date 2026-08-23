@@ -1,0 +1,25 @@
+﻿@using Homework_4_20.Web.Models
+@model HomeViewModel
+
+<div class="row">
+	<div class="col-md-6 offset-md-3">
+		@foreach (AdViewModel adViewModel in Model.Ads)
+		{
+			<div class="bg-light p-4 rounded shadow mb-3">
+				<h5>Listed by @adViewModel.Ad.UserName</h5>
+				<h5>Listed on @adViewModel.Ad.DateCreated.ToLongDateString()</h5>
+				<h5>Title: @adViewModel.Ad.Title</h5>
+				<h4>Phone Number: @adViewModel.Ad.PhoneNumber</h4>
+				<h3>Details:</h3>
+				<p>@adViewModel.Ad.Description</p>
+				@if (adViewModel.CanDelete)
+				{
+					<form method="post" action="/home/deletead">
+						<input type="hidden" name="adid" value="@adViewModel.Ad.Id" />
+						<button class="btn btn-danger">Delete</button>
+					</form>
+				}
+			</div>
+		}
+	</div>
+</div>

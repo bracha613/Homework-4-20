@@ -1,0 +1,22 @@
+﻿@using Homework_4_20.Data
+@model MyAccountViewModel
+
+<div class="row">
+	<div class="col-md-6 offset-md-3">
+		@foreach (SimpleAd ad in Model.Ads)
+		{
+			<div class="bg-light p-4 rounded shadow mb-3">
+				<h5>Listed by @ad.UserName</h5>
+				<h5>Listed on @ad.DateCreated.ToLongDateString()</h5>
+				<h5>Title: @ad.Title</h5>
+				<h4>Phone Number: @ad.PhoneNumber</h4>
+				<h3>Details:</h3>
+				<p>@ad.Description</p>
+				<form method="post" action="/home/deletead">
+					<input type="hidden" name="adid" value="@ad.Id" />
+					<button class="btn btn-danger">Delete</button>
+				</form>
+			</div>
+		}
+	</div>
+</div>
